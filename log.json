@@ -1,0 +1,388 @@
+PS C:\Users\edria\Downloads\AWS Labs\Practica_4\Proyecto5> aws --endpoint-url=http://localhost:4566 dynamodb create-table `
+>>   --table-name Foods `
+>>   --attribute-definitions AttributeName=FoodId,AttributeType=S `
+>>   --key-schema AttributeName=FoodId,KeyType=HASH `
+>>   --provisioned-throughput ReadCapacityUnits=5,WriteCapacityUnits=5
+{
+    "TableDescription": {
+        "AttributeDefinitions": [
+            {
+                "AttributeName": "FoodId",
+                "AttributeType": "S"
+            }
+        ],
+        "TableName": "Foods",
+        "KeySchema": [
+            {
+                "AttributeName": "FoodId",
+                "KeyType": "HASH"
+            }
+        ],
+        "TableStatus": "ACTIVE",
+        "CreationDateTime": "2026-05-26T17:00:03.644000-06:00",
+        "ProvisionedThroughput": {
+            "NumberOfDecreasesToday": 0,
+            "ReadCapacityUnits": 5,
+            "WriteCapacityUnits": 5
+        },
+        "TableSizeBytes": 0,
+        "ItemCount": 0,
+        "TableArn": "arn:aws:dynamodb:us-east-1:000000000000:table/Foods",
+        "TableId": "fc3e4a4d-2bdd-4e35-98b2-4198c80bc195",
+        "DeletionProtectionEnabled": false
+    }
+}
+
+
+PS C:\Users\edria\Downloads\AWS Labs\Proyecto5\AWSLambda_Foods> cd .\AWSLambda_Foods\
+PS C:\Users\edria\Downloads\AWS Labs\Proyecto5\AWSLambda_Foods\AWSLambda_Foods> ls
+
+
+    Directorio: C:\Users\edria\Downloads\AWS Labs\Proyecto5\AWSLambda_Foods\AWSLambda_Foods
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d-----     26/05/2026  05:11 p. m.                bin
+d-----     26/05/2026  05:11 p. m.                obj
+d-----     26/05/2026  05:11 p. m.                Properties
+-a----     26/05/2026  05:11 p. m.            741 aws-lambda-tools-defaults.json
+-a----     26/05/2026  05:11 p. m.            896 AWSLambda_Foods.csproj
+-a----     26/05/2026  05:11 p. m.            783 Function.cs
+-a----     26/05/2026  05:11 p. m.           2247 Readme.md
+
+
+PS C:\Users\edria\Downloads\AWS Labs\Proyecto5\AWSLambda_Foods\AWSLambda_Foods> dotnet add package Amazon.Lambda.Core
+info : La validación de la cadena de certificados X.509 utilizará el almacén de confianza predeterminado seleccionado por .NET para la firma de código.
+info : La validación de la cadena de certificados X.509 utilizará el almacén de confianza predeterminado seleccionado por .NET para la marca de tiempo.
+info : Agregando PackageReference para el paquete "Amazon.Lambda.Core" al proyecto "C:\Users\edria\Downloads\AWS Labs\Proyecto5\AWSLambda_Foods\AWSLambda_Foods\AWSLambda_Foods.csproj".
+info :   GET https://api.nuget.org/v3/registration5-gz-semver2/amazon.lambda.core/index.json
+info :   OK https://api.nuget.org/v3/registration5-gz-semver2/amazon.lambda.core/index.json 1522 ms
+info : Restaurando paquetes para C:\Users\edria\Downloads\AWS Labs\Proyecto5\AWSLambda_Foods\AWSLambda_Foods\AWSLambda_Foods.csproj...
+info :   CACHE https://api.nuget.org/v3/vulnerabilities/index.json
+info :   CACHE https://api.nuget.org/v3-vulnerabilities/2026.05.22.23.39.40/vulnerability.base.json
+info :   CACHE https://api.nuget.org/v3-vulnerabilities/2026.05.22.23.39.40/2026.05.26.17.39.51/vulnerability.update.json
+info : El paquete "Amazon.Lambda.Core" es compatible con todos los marcos de trabajo especificados del proyecto "C:\Users\edria\Downloads\AWS Labs\Proyecto5\AWSLambda_Foods\AWSLambda_Foods\AWSLambda_Foods.csproj".
+info : Se actualizó PackageReference para la versión "3.1.0" del paquete "Amazon.Lambda.Core" en el archivo "C:\Users\edria\Downloads\AWS Labs\Proyecto5\AWSLambda_Foods\AWSLambda_Foods\AWSLambda_Foods.csproj".
+info : Generación de archivo MSBuild C:\Users\edria\Downloads\AWS Labs\Proyecto5\AWSLambda_Foods\AWSLambda_Foods\obj\AWSLambda_Foods.csproj.nuget.g.props.
+info : Escribiendo el archivo de recursos en el disco. Ruta de acceso: C:\Users\edria\Downloads\AWS Labs\Proyecto5\AWSLambda_Foods\AWSLambda_Foods\obj\project.assets.json
+log  : Se ha restaurado C:\Users\edria\Downloads\AWS Labs\Proyecto5\AWSLambda_Foods\AWSLambda_Foods\AWSLambda_Foods.csproj (en 227 ms).
+PS C:\Users\edria\Downloads\AWS Labs\Proyecto5\AWSLambda_Foods\AWSLambda_Foods> dotnet add package Amazon.Lambda.APIGatewayEvents
+>>
+info : La validación de la cadena de certificados X.509 utilizará el almacén de confianza predeterminado seleccionado por .NET para la firma de código.
+info : La validación de la cadena de certificados X.509 utilizará el almacén de confianza predeterminado seleccionado por .NET para la marca de tiempo.
+info : Agregando PackageReference para el paquete "Amazon.Lambda.APIGatewayEvents" al proyecto "C:\Users\edria\Downloads\AWS Labs\Proyecto5\AWSLambda_Foods\AWSLambda_Foods\AWSLambda_Foods.csproj".
+info :   GET https://api.nuget.org/v3/registration5-gz-semver2/amazon.lambda.apigatewayevents/index.json
+info :   OK https://api.nuget.org/v3/registration5-gz-semver2/amazon.lambda.apigatewayevents/index.json 314 ms
+info : Restaurando paquetes para C:\Users\edria\Downloads\AWS Labs\Proyecto5\AWSLambda_Foods\AWSLambda_Foods\AWSLambda_Foods.csproj...
+info :   CACHE https://api.nuget.org/v3/vulnerabilities/index.json
+info :   CACHE https://api.nuget.org/v3-vulnerabilities/2026.05.22.23.39.40/vulnerability.base.json
+info :   CACHE https://api.nuget.org/v3-vulnerabilities/2026.05.22.23.39.40/2026.05.26.17.39.51/vulnerability.update.json
+info : El paquete "Amazon.Lambda.APIGatewayEvents" es compatible con todos los marcos de trabajo especificados del proyecto "C:\Users\edria\Downloads\AWS Labs\Proyecto5\AWSLambda_Foods\AWSLambda_Foods\AWSLambda_Foods.csproj".
+info : Se agregó PackageReference para la versión "3.0.0" del paquete "Amazon.Lambda.APIGatewayEvents" al archivo "C:\Users\edria\Downloads\AWS Labs\Proyecto5\AWSLambda_Foods\AWSLambda_Foods\AWSLambda_Foods.csproj".
+info : Generación de archivo MSBuild C:\Users\edria\Downloads\AWS Labs\Proyecto5\AWSLambda_Foods\AWSLambda_Foods\obj\AWSLambda_Foods.csproj.nuget.g.props.
+info : Escribiendo el archivo de recursos en el disco. Ruta de acceso: C:\Users\edria\Downloads\AWS Labs\Proyecto5\AWSLambda_Foods\AWSLambda_Foods\obj\project.assets.json
+log  : Se ha restaurado C:\Users\edria\Downloads\AWS Labs\Proyecto5\AWSLambda_Foods\AWSLambda_Foods\AWSLambda_Foods.csproj (en 199 ms).
+PS C:\Users\edria\Downloads\AWS Labs\Proyecto5\AWSLambda_Foods\AWSLambda_Foods> dotnet add package AWSSDK.DynamoDBv2
+>>
+info : La validación de la cadena de certificados X.509 utilizará el almacén de confianza predeterminado seleccionado por .NET para la firma de código.
+info : La validación de la cadena de certificados X.509 utilizará el almacén de confianza predeterminado seleccionado por .NET para la marca de tiempo.
+info : Agregando PackageReference para el paquete "AWSSDK.DynamoDBv2" al proyecto "C:\Users\edria\Downloads\AWS Labs\Proyecto5\AWSLambda_Foods\AWSLambda_Foods\AWSLambda_Foods.csproj".
+info :   GET https://api.nuget.org/v3/registration5-gz-semver2/awssdk.dynamodbv2/index.json
+info :   OK https://api.nuget.org/v3/registration5-gz-semver2/awssdk.dynamodbv2/index.json 889 ms
+info :   GET https://api.nuget.org/v3/registration5-gz-semver2/awssdk.dynamodbv2/page/3.0.0-preview/3.3.4.16.json
+info :   OK https://api.nuget.org/v3/registration5-gz-semver2/awssdk.dynamodbv2/page/3.0.0-preview/3.3.4.16.json 1167 ms
+info :   GET https://api.nuget.org/v3/registration5-gz-semver2/awssdk.dynamodbv2/page/3.3.4.17/3.3.17.1.json
+info :   OK https://api.nuget.org/v3/registration5-gz-semver2/awssdk.dynamodbv2/page/3.3.4.17/3.3.17.1.json 329 ms
+info :   GET https://api.nuget.org/v3/registration5-gz-semver2/awssdk.dynamodbv2/page/3.3.17.2/3.3.101.41.json
+info :   OK https://api.nuget.org/v3/registration5-gz-semver2/awssdk.dynamodbv2/page/3.3.17.2/3.3.101.41.json 920 ms
+info :   GET https://api.nuget.org/v3/registration5-gz-semver2/awssdk.dynamodbv2/page/3.3.101.42/3.3.104.8.json
+info :   OK https://api.nuget.org/v3/registration5-gz-semver2/awssdk.dynamodbv2/page/3.3.101.42/3.3.104.8.json 267 ms
+info :   GET https://api.nuget.org/v3/registration5-gz-semver2/awssdk.dynamodbv2/page/3.3.104.9/3.3.106.2.json
+info :   OK https://api.nuget.org/v3/registration5-gz-semver2/awssdk.dynamodbv2/page/3.3.104.9/3.3.106.2.json 105 ms
+info :   GET https://api.nuget.org/v3/registration5-gz-semver2/awssdk.dynamodbv2/page/3.3.106.3/3.5.0.17.json
+info :   OK https://api.nuget.org/v3/registration5-gz-semver2/awssdk.dynamodbv2/page/3.3.106.3/3.5.0.17.json 102 ms
+info :   GET https://api.nuget.org/v3/registration5-gz-semver2/awssdk.dynamodbv2/page/3.5.0.18/3.5.4.38.json
+info :   OK https://api.nuget.org/v3/registration5-gz-semver2/awssdk.dynamodbv2/page/3.5.0.18/3.5.4.38.json 104 ms
+info :   GET https://api.nuget.org/v3/registration5-gz-semver2/awssdk.dynamodbv2/page/3.7.0/3.7.0.63.json
+info :   OK https://api.nuget.org/v3/registration5-gz-semver2/awssdk.dynamodbv2/page/3.7.0/3.7.0.63.json 104 ms
+info :   GET https://api.nuget.org/v3/registration5-gz-semver2/awssdk.dynamodbv2/page/3.7.0.64/3.7.2.20.json
+info :   OK https://api.nuget.org/v3/registration5-gz-semver2/awssdk.dynamodbv2/page/3.7.0.64/3.7.2.20.json 107 ms
+info :   GET https://api.nuget.org/v3/registration5-gz-semver2/awssdk.dynamodbv2/page/3.7.3/3.7.3.63.json
+info :   OK https://api.nuget.org/v3/registration5-gz-semver2/awssdk.dynamodbv2/page/3.7.3/3.7.3.63.json 96 ms
+info :   GET https://api.nuget.org/v3/registration5-gz-semver2/awssdk.dynamodbv2/page/3.7.3.64/3.7.100.23.json
+info :   OK https://api.nuget.org/v3/registration5-gz-semver2/awssdk.dynamodbv2/page/3.7.3.64/3.7.100.23.json 179 ms
+info :   GET https://api.nuget.org/v3/registration5-gz-semver2/awssdk.dynamodbv2/page/3.7.100.24/3.7.102.json
+info :   OK https://api.nuget.org/v3/registration5-gz-semver2/awssdk.dynamodbv2/page/3.7.100.24/3.7.102.json 121 ms
+info :   GET https://api.nuget.org/v3/registration5-gz-semver2/awssdk.dynamodbv2/page/3.7.102.1/3.7.104.json
+info :   OK https://api.nuget.org/v3/registration5-gz-semver2/awssdk.dynamodbv2/page/3.7.102.1/3.7.104.json 97 ms
+info :   GET https://api.nuget.org/v3/registration5-gz-semver2/awssdk.dynamodbv2/page/3.7.104.1/3.7.202.7.json
+info :   OK https://api.nuget.org/v3/registration5-gz-semver2/awssdk.dynamodbv2/page/3.7.104.1/3.7.202.7.json 158 ms
+info :   GET https://api.nuget.org/v3/registration5-gz-semver2/awssdk.dynamodbv2/page/3.7.203/3.7.301.7.json
+info :   OK https://api.nuget.org/v3/registration5-gz-semver2/awssdk.dynamodbv2/page/3.7.203/3.7.301.7.json 142 ms
+info :   GET https://api.nuget.org/v3/registration5-gz-semver2/awssdk.dynamodbv2/page/3.7.301.8/3.7.303.20.json
+info :   OK https://api.nuget.org/v3/registration5-gz-semver2/awssdk.dynamodbv2/page/3.7.301.8/3.7.303.20.json 122 ms
+info :   GET https://api.nuget.org/v3/registration5-gz-semver2/awssdk.dynamodbv2/page/3.7.303.21/3.7.402.9.json
+info :   OK https://api.nuget.org/v3/registration5-gz-semver2/awssdk.dynamodbv2/page/3.7.303.21/3.7.402.9.json 104 ms
+info :   GET https://api.nuget.org/v3/registration5-gz-semver2/awssdk.dynamodbv2/page/3.7.402.10/3.7.405.34.json
+info :   OK https://api.nuget.org/v3/registration5-gz-semver2/awssdk.dynamodbv2/page/3.7.402.10/3.7.405.34.json 116 ms
+info :   GET https://api.nuget.org/v3/registration5-gz-semver2/awssdk.dynamodbv2/page/3.7.405.35/3.7.408.json
+info :   OK https://api.nuget.org/v3/registration5-gz-semver2/awssdk.dynamodbv2/page/3.7.405.35/3.7.408.json 118 ms
+info :   GET https://api.nuget.org/v3/registration5-gz-semver2/awssdk.dynamodbv2/page/3.7.408.1/3.7.508.8.json
+info :   OK https://api.nuget.org/v3/registration5-gz-semver2/awssdk.dynamodbv2/page/3.7.408.1/3.7.508.8.json 112 ms
+info :   GET https://api.nuget.org/v3/registration5-gz-semver2/awssdk.dynamodbv2/page/3.7.509/4.0.0-preview.13.json
+info :   OK https://api.nuget.org/v3/registration5-gz-semver2/awssdk.dynamodbv2/page/3.7.509/4.0.0-preview.13.json 113 ms
+info :   GET https://api.nuget.org/v3/registration5-gz-semver2/awssdk.dynamodbv2/page/4.0.0/4.0.13.json
+info :   OK https://api.nuget.org/v3/registration5-gz-semver2/awssdk.dynamodbv2/page/4.0.0/4.0.13.json 137 ms
+info :   GET https://api.nuget.org/v3/registration5-gz-semver2/awssdk.dynamodbv2/page/4.0.14/4.0.18.5.json
+info :   OK https://api.nuget.org/v3/registration5-gz-semver2/awssdk.dynamodbv2/page/4.0.14/4.0.18.5.json 123 ms
+info : Restaurando paquetes para C:\Users\edria\Downloads\AWS Labs\Proyecto5\AWSLambda_Foods\AWSLambda_Foods\AWSLambda_Foods.csproj...
+info :   CACHE https://api.nuget.org/v3/vulnerabilities/index.json
+info :   CACHE https://api.nuget.org/v3-vulnerabilities/2026.05.22.23.39.40/vulnerability.base.json
+info :   CACHE https://api.nuget.org/v3-vulnerabilities/2026.05.22.23.39.40/2026.05.26.17.39.51/vulnerability.update.json
+info : El paquete "AWSSDK.DynamoDBv2" es compatible con todos los marcos de trabajo especificados del proyecto "C:\Users\edria\Downloads\AWS Labs\Proyecto5\AWSLambda_Foods\AWSLambda_Foods\AWSLambda_Foods.csproj".
+info : Se agregó PackageReference para la versión "4.0.18.5" del paquete "AWSSDK.DynamoDBv2" al archivo "C:\Users\edria\Downloads\AWS Labs\Proyecto5\AWSLambda_Foods\AWSLambda_Foods\AWSLambda_Foods.csproj".
+info : Generación de archivo MSBuild C:\Users\edria\Downloads\AWS Labs\Proyecto5\AWSLambda_Foods\AWSLambda_Foods\obj\AWSLambda_Foods.csproj.nuget.g.props.
+info : Escribiendo el archivo de recursos en el disco. Ruta de acceso: C:\Users\edria\Downloads\AWS Labs\Proyecto5\AWSLambda_Foods\AWSLambda_Foods\obj\project.assets.json
+log  : Se ha restaurado C:\Users\edria\Downloads\AWS Labs\Proyecto5\AWSLambda_Foods\AWSLambda_Foods\AWSLambda_Foods.csproj (en 184 ms).
+PS C:\Users\edria\Downloads\AWS Labs\Proyecto5\AWSLambda_Foods\AWSLambda_Foods> dotnet restore
+>>
+Restauración completada (0.6s)
+
+Compilación realizado correctamente en 1.0s
+
+
+PS C:\Users\edria\Downloads\AWS Labs\Proyecto5\AWSLambda_Foods\AWSLambda_Foods> dotnet lambda package --output-package AWSLambda_Foods.zip
+Amazon Lambda Tools for .NET Core applications (6.0.5)
+Project Home: https://github.com/aws/aws-extensions-for-dotnet-cli, https://github.com/aws/aws-lambda-dotnet
+
+Executing publish command
+... invoking 'dotnet publish', working folder 'C:\Users\edria\Downloads\AWS Labs\Proyecto5\AWSLambda_Foods\AWSLambda_Foods\bin\Release\net8.0\publish'
+... dotnet publish "C:\Users\edria\Downloads\AWS Labs\Proyecto5\AWSLambda_Foods\AWSLambda_Foods" --output "C:\Users\edria\Downloads\AWS Labs\Proyecto5\AWSLambda_Foods\AWSLambda_Foods\bin\Release\net8.0\publish" --configuration "Release" --framework "net8.0" /p:GenerateRuntimeConfigurationFiles=true --runtime linux-x64 --self-contained False
+... publish:   Determinando los proyectos que se van a restaurar...
+... publish:   Se ha restaurado C:\Users\edria\Downloads\AWS Labs\Proyecto5\AWSLambda_Foods\AWSLambda_Foods\AWSLambda_Foods.csproj (en 316 ms).
+... publish: C:\Users\edria\Downloads\AWS Labs\Proyecto5\AWSLambda_Foods\AWSLambda_Foods\Function.cs(49,29): warning CS0618: 'Table.LoadTable(IAmazonDynamoDB, string)' está obsoleto: 'Use the TableBuilder to construct a Table with the recommended configuration.' [C:\Users\edria\Downloads\AWS Labs\Proyecto5\AWSLambda_Foods\AWSLambda_Foods\AWSLambda_Foods.csproj]
+... publish:   AWSLambda_Foods -> C:\Users\edria\Downloads\AWS Labs\Proyecto5\AWSLambda_Foods\AWSLambda_Foods\bin\Release\net8.0\linux-x64\AWSLambda_Foods.dll
+... publish:   AWSLambda_Foods -> C:\Users\edria\Downloads\AWS Labs\Proyecto5\AWSLambda_Foods\AWSLambda_Foods\bin\Release\net8.0\publish\
+Zipping publish folder C:\Users\edria\Downloads\AWS Labs\Proyecto5\AWSLambda_Foods\AWSLambda_Foods\bin\Release\net8.0\publish to C:\Users\edria\Downloads\AWS Labs\Proyecto5\AWSLambda_Foods\AWSLambda_Foods\AWSLambda_Foods.zip
+... zipping: Amazon.Lambda.APIGatewayEvents.dll
+... zipping: Amazon.Lambda.Core.dll
+... zipping: Amazon.Lambda.Serialization.SystemTextJson.dll
+... zipping: AWSLambda_Foods.deps.json
+... zipping: AWSLambda_Foods.dll
+... zipping: AWSLambda_Foods.pdb
+... zipping: AWSLambda_Foods.runtimeconfig.json
+... zipping: AWSSDK.Core.dll
+... zipping: AWSSDK.DynamoDBv2.dll
+Created publish archive (C:\Users\edria\Downloads\AWS Labs\Proyecto5\AWSLambda_Foods\AWSLambda_Foods\AWSLambda_Foods.zip).
+Lambda project successfully packaged: C:\Users\edria\Downloads\AWS Labs\Proyecto5\AWSLambda_Foods\AWSLambda_Foods\AWSLambda_Foods.zip
+
+
+PS C:\Users\edria\Downloads\AWS Labs\Proyecto5\AWSLambda_Foods\AWSLambda_Foods> aws --endpoint-url=http://localhost:4566 lambda create-function --function-name AWSLambda_Foods --runtime dotnet8 --role arn:aws:iam::000000000000:role/lambda-role --handler AWSLambda_Foods::AWSLambda_Foods.Function::FunctionHandler --zip-file fileb://AWSLambda_Foods.zip
+{
+    "FunctionName": "AWSLambda_Foods",
+    "FunctionArn": "arn:aws:lambda:us-east-1:000000000000:function:AWSLambda_Foods",
+    "Runtime": "dotnet8",
+    "Role": "arn:aws:iam::000000000000:role/lambda-role",
+    "Handler": "AWSLambda_Foods::AWSLambda_Foods.Function::FunctionHandler",
+    "CodeSize": 2136279,
+    "Description": "",
+    "Timeout": 3,
+    "MemorySize": 128,
+    "LastModified": "2026-05-26T23:18:16.889101+0000",
+    "CodeSha256": "2VuilQ5eK+jMkE9ss9gdyWyfOLkK9sud/ZRkV1FYXUc=",
+    "Version": "$LATEST",
+    "TracingConfig": {
+        "Mode": "PassThrough"
+    },
+    "RevisionId": "b344bfe0-72b4-46ed-b716-f4826c116a0c",
+    "State": "Pending",
+    "StateReason": "The function is being created.",
+    "StateReasonCode": "Creating",
+    "PackageType": "Zip",
+    "Architectures": [
+        "x86_64"
+    ],
+    "EphemeralStorage": {
+        "Size": 512
+    },
+    "SnapStart": {
+        "ApplyOn": "None",
+        "OptimizationStatus": "Off"
+    },
+    "RuntimeVersionConfig": {
+        "RuntimeVersionArn": "arn:aws:lambda:us-east-1::runtime:8eeff65f6809a3ce81507fe733fe09b835899b99481ba22fd75b5a7338290ec1"
+    },
+    "LoggingConfig": {
+        "LogFormat": "Text",
+        "LogGroup": "/aws/lambda/AWSLambda_Foods"
+    }
+}
+
+
+PS C:\Users\edria\Downloads\AWS Labs\Proyecto5\AWSLambda_Foods\AWSLambda_Foods> aws --endpoint-url=http://localhost:4566 apigateway create-rest-api --name FoodsAPI
+{
+    "id": "xcxkpfyrww",
+    "name": "FoodsAPI",
+    "createdDate": "2026-05-26T17:19:20-06:00",
+    "apiKeySource": "HEADER",
+    "endpointConfiguration": {
+        "types": [
+            "EDGE"
+        ],
+        "ipAddressType": "ipv4"
+    },
+    "disableExecuteApiEndpoint": false,
+    "rootResourceId": "ibx1gwupu2"
+}
+
+
+PS C:\Users\edria\Downloads\AWS Labs\Proyecto5\AWSLambda_Foods\AWSLambda_Foods> aws --endpoint-url=http://localhost:4566 apigateway create-resource --rest-api-id xcxkpfyrww --parent-id ibx1gwupu2 --path-part foods
+{
+    "id": "msgqyvmnvq",
+    "parentId": "ibx1gwupu2",
+    "pathPart": "foods",
+    "path": "/foods"
+}
+
+
+PS C:\Users\edria\Downloads\AWS Labs\Proyecto5\AWSLambda_Foods\AWSLambda_Foods> aws --endpoint-url=http://localhost:4566 apigateway put-method --rest-api-id xcxkpfyrww --resource-id msgqyvmnvq --http-method POST --authorization-type NONE
+{
+    "httpMethod": "POST",
+    "authorizationType": "NONE",
+    "apiKeyRequired": false
+}
+
+
+PS C:\Users\edria\Downloads\AWS Labs\Proyecto5\AWSLambda_Foods\AWSLambda_Foods> aws --endpoint-url=http://localhost:4566 apigateway put-integration --rest-api-id xcxkpfyrww --resource-id msgqyvmnvq --http-method POST --type AWS_PROXY --integration-http-method POST --uri arn:aws:apigateway:us-east-1:lambda:path/2015-03-31/functions/arn:aws:lambda:us-east-1:000000000000:function:AWSLambda_Foods/invocations
+{
+    "type": "AWS_PROXY",
+    "httpMethod": "POST",
+    "uri": "arn:aws:apigateway:us-east-1:lambda:path/2015-03-31/functions/arn:aws:lambda:us-east-1:000000000000:function:AWSLambda_Foods/invocations",
+    "passthroughBehavior": "WHEN_NO_MATCH",
+    "timeoutInMillis": 29000,
+    "cacheNamespace": "msgqyvmnvq",
+    "cacheKeyParameters": []
+}
+
+
+PS C:\Users\edria\Downloads\AWS Labs\Proyecto5\AWSLambda_Foods\AWSLambda_Foods> aws --endpoint-url=http://localhost:4566 lambda add-permission --function-name AWSLambda_Foods --statement-id apigateway-foods-access --action lambda:InvokeFunction --principal apigateway.amazonaws.com
+{
+    "Statement": "{\"Sid\": \"apigateway-foods-access\", \"Effect\": \"Allow\", \"Action\": \"lambda:InvokeFunction\", \"Resource\": \"arn:aws:lambda:us-east-1:000000000000:function:AWSLambda_Foods\", \"Principal\": {\"Service\": \"apigateway.amazonaws.com\"}}"
+}
+
+PS C:\Users\edria\Downloads\AWS Labs\Proyecto5\AWSLambda_Foods\AWSLambda_Foods> aws --endpoint-url=http://localhost:4566 apigateway create-deployment --rest-api-id xcxkpfyrww --stage-name dev
+{
+    "id": "xe7qjk1cr9",
+    "createdDate": "2026-05-26T17:25:47-06:00"
+}
+
+codigo:
+
+using System;
+using System.Net;
+using System.Text.Json;
+using System.Threading.Tasks;
+using Amazon.DynamoDBv2;
+using Amazon.DynamoDBv2.DocumentModel;
+using Amazon.Lambda.APIGatewayEvents;
+using Amazon.Lambda.Core;
+
+[assembly: LambdaSerializer(typeof(Amazon.Lambda.Serialization.SystemTextJson.DefaultLambdaJsonSerializer))]
+
+namespace AWSLambda_Foods
+{
+    public class Function
+    {
+        private readonly AmazonDynamoDBClient _dynamoDb = new();
+        private const string TableName = "Foods";
+
+        public async Task<APIGatewayProxyResponse> FunctionHandler(APIGatewayProxyRequest request, ILambdaContext context)
+        {
+            context.Logger.LogLine("Lambda de Comidas recibida. Procesando...");
+
+            if (request == null || string.IsNullOrEmpty(request.Body))
+            {
+                return new APIGatewayProxyResponse
+                {
+                    StatusCode = (int)HttpStatusCode.BadRequest,
+                    Body = "El cuerpo de la solicitud es requerido."
+                };
+            }
+
+            try
+            {
+                var foodRequest = JsonSerializer.Deserialize<FoodRequest>(request.Body, new JsonSerializerOptions
+                {
+                    PropertyNameCaseInsensitive = true
+                });
+
+                if (foodRequest == null || string.IsNullOrEmpty(foodRequest.Name))
+                {
+                    return new APIGatewayProxyResponse
+                    {
+                        StatusCode = (int)HttpStatusCode.BadRequest,
+                        Body = "El nombre de la comida ('Name') es requerido."
+                    };
+                }
+
+                // 1. Obtener la tabla
+                var table = Table.LoadTable(_dynamoDb, TableName);
+
+                // 2. Simular ID Autoincremental (Contar elementos + 1)
+                var scanConfig = new ScanOperationConfig();
+                var search = table.Scan(scanConfig);
+                var docList = await search.GetRemainingAsync();
+
+                int nextId = docList.Count + 1;
+                string finalFoodId = nextId.ToString();
+
+                // 3. Crear el nuevo documento
+                var item = new Document
+                {
+                    ["FoodId"] = finalFoodId,
+                    ["Name"] = foodRequest.Name,
+                    ["Category"] = foodRequest.Category ?? "General",
+                    ["Price"] = foodRequest.Price.ToString(),
+                    ["CreatedAt"] = DateTime.UtcNow.ToString("o")
+                };
+
+                // 4. Guardar en DynamoDB
+                await table.PutItemAsync(item);
+
+                var responseBody = JsonSerializer.Serialize(new
+                {
+                    message = "Comida registrada con éxito",
+                    foodId = finalFoodId,
+                    name = foodRequest.Name
+                });
+
+                return new APIGatewayProxyResponse
+                {
+                    StatusCode = (int)HttpStatusCode.OK,
+                    Body = responseBody,
+                    Headers = new System.Collections.Generic.Dictionary<string, string>
+                    {
+                        ["Content-Type"] = "application/json"
+                    }
+                };
+            }
+            catch (Exception ex)
+            {
+                context.Logger.LogError(ex, "Error en Lambda de Comidas");
+                return new APIGatewayProxyResponse
+                {
+                    StatusCode = (int)HttpStatusCode.InternalServerError,
+                    Body = JsonSerializer.Serialize(new { error = ex.Message })
+                };
+            }
+        }
+    }
+
+    public class FoodRequest
+    {
+        public string Name { get; set; } = string.Empty;
+        public string Category { get; set; } = string.Empty;
+        public double Price { get; set; }
+    }
+}
